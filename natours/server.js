@@ -9,7 +9,6 @@ process.on('uncaughtException', err => {
 
 dotenv.config({ path: './config.env' });
 const app = require('./app');
-
 const DB = process.env.DATABASE.replace(
   '<PASSWORD>',
   process.env.DATABASE_PASSWORD
@@ -24,13 +23,15 @@ mongoose
   .then(() => console.log('DB connection successful!'));
 
 const port = process.env.PORT || 3000;
-const server = app.listen(port,"127.0.0.1", () => {
+const server = app.listen(port, '127.0.0.1', () => {
   console.log(`App running on port ${port}...`);
 });
 
 process.on('unhandledRejection', err => {
   console.log('UNHANDLED REJECTION! 💥 Shutting down...');
   console.log(err.name, err.message);
+  console.log('MongoDB URI:', process.env.DATABASE);
+  console.log(DB);
   server.close(() => {
     process.exit(1);
   });
